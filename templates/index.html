@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Productivity Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">P</div>
+        <div>
+          <h1>Productivity Suite</h1>
+          <p>All your tools in one place</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-item active" data-panel="dashboard">
+          <span class="nav-icon">◈</span> Dashboard
+        </button>
+        <button class="nav-item" data-panel="calculator">
+          <span class="nav-icon">⊕</span> Calculator
+        </button>
+        <button class="nav-item" data-panel="notes">
+          <span class="nav-icon">✎</span> Notes
+        </button>
+        <button class="nav-item" data-panel="timer">
+          <span class="nav-icon">◷</span> Timer
+        </button>
+        <button class="nav-item" data-panel="converter">
+          <span class="nav-icon">⇄</span> Unit Converter
+        </button>
+        <button class="nav-item" data-panel="organizer">
+          <span class="nav-icon">▤</span> File Organizer
+        </button>
+        <button class="nav-item" data-panel="logger">
+          <span class="nav-icon">☰</span> CSV Logger
+        </button>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <h2 id="page-title">Dashboard</h2>
+        <span class="badge">Python Web UI</span>
+      </header>
+
+      <!-- Dashboard -->
+      <section id="panel-dashboard" class="panel active">
+        <p class="lead">Welcome back. Pick a tool from the sidebar or use a quick card below.</p>
+        <div class="card-grid">
+          <button class="tool-card" data-panel="calculator">
+            <span class="tool-icon">⊕</span>
+            <h3>Calculator</h3>
+            <p>Arithmetic operations</p>
+          </button>
+          <button class="tool-card" data-panel="notes">
+            <span class="tool-icon">✎</span>
+            <h3>Notes</h3>
+            <p>Save and view notes</p>
+          </button>
+          <button class="tool-card" data-panel="timer">
+            <span class="tool-icon">◷</span>
+            <h3>Timer</h3>
+            <p>Countdown timer</p>
+          </button>
+          <button class="tool-card" data-panel="converter">
+            <span class="tool-icon">⇄</span>
+            <h3>Unit Converter</h3>
+            <p>Meters to kilometers</p>
+          </button>
+          <button class="tool-card" data-panel="organizer">
+            <span class="tool-icon">▤</span>
+            <h3>File Organizer</h3>
+            <p>Sort JPG & PDF files</p>
+          </button>
+          <button class="tool-card" data-panel="logger">
+            <span class="tool-icon">☰</span>
+            <h3>CSV Logger</h3>
+            <p>Track your activities</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- Calculator -->
+      <section id="panel-calculator" class="panel">
+        <div class="tool-layout">
+          <div class="card">
+            <h3>Calculator</h3>
+            <form id="calc-form" class="form">
+              <div class="form-row">
+                <label for="calc-a">First number</label>
+                <input type="number" id="calc-a" step="any" placeholder="0" required>
+              </div>
+              <div class="form-row">
+                <label for="calc-op">Operation</label>
+                <select id="calc-op">
+                  <option value="add">Add (+)</option>
+                  <option value="subtract">Subtract (−)</option>
+                  <option value="multiply">Multiply (×)</option>
+                  <option value="divide">Divide (÷)</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="calc-b">Second number</label>
+                <input type="number" id="calc-b" step="any" placeholder="0" required>
+              </div>
+              <button type="submit" class="btn btn-primary">Calculate</button>
+            </form>
+            <div id="calc-result" class="result-box hidden">
+              <span class="result-label">Result</span>
+              <span id="calc-result-value" class="result-value">—</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Notes -->
+      <section id="panel-notes" class="panel">
+        <div class="tool-layout">
+          <div class="card">
+            <h3>Add Note</h3>
+            <form id="notes-form" class="form">
+              <div class="form-row">
+                <label for="note-input">Your note</label>
+                <textarea id="note-input" rows="3" placeholder="Write something..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Save Note</button>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>Saved Notes</h3>
+              <button id="refresh-notes" class="btn btn-ghost btn-sm">Refresh</button>
+            </div>
+            <ul id="notes-list" class="list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Timer -->
+      <section id="panel-timer" class="panel">
+        <div class="tool-layout center">
+          <div class="card timer-card">
+            <h3>Countdown Timer</h3>
+            <div id="timer-display" class="timer-display">00:00</div>
+            <form id="timer-form" class="form inline">
+              <div class="form-row">
+                <label for="timer-seconds">Seconds</label>
+                <input type="number" id="timer-seconds" min="1" max="3600" value="60" required>
+              </div>
+              <div class="btn-group">
+                <button type="submit" class="btn btn-primary" id="timer-start">Start</button>
+                <button type="button" class="btn btn-ghost" id="timer-reset">Reset</button>
+              </div>
+            </form>
+            <p id="timer-status" class="hint">Set a duration and press Start.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Unit Converter -->
+      <section id="panel-converter" class="panel">
+        <div class="tool-layout">
+          <div class="card">
+            <h3>Meters → Kilometers</h3>
+            <form id="convert-form" class="form">
+              <div class="form-row">
+                <label for="meters-input">Meters</label>
+                <input type="number" id="meters-input" step="any" placeholder="e.g. 1500" required>
+              </div>
+              <button type="submit" class="btn btn-primary">Convert</button>
+            </form>
+            <div id="convert-result" class="result-box hidden">
+              <span class="result-label">Kilometers</span>
+              <span id="convert-result-value" class="result-value">—</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- File Organizer -->
+      <section id="panel-organizer" class="panel">
+        <div class="tool-layout">
+          <div class="card">
+            <h3>Organize Files</h3>
+            <p class="hint">Moves <code>.jpg</code> files into an <code>Images</code> folder and <code>.pdf</code> files into a <code>PDFs</code> folder.</p>
+            <form id="organize-form" class="form">
+              <div class="form-row">
+                <label for="folder-input">Folder path</label>
+                <input type="text" id="folder-input" placeholder="C:\Users\...\Downloads" required>
+              </div>
+              <button type="submit" class="btn btn-primary">Organize</button>
+            </form>
+            <div id="organize-result" class="message hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CSV Logger -->
+      <section id="panel-logger" class="panel">
+        <div class="tool-layout">
+          <div class="card">
+            <h3>Log Activity</h3>
+            <form id="log-form" class="form">
+              <div class="form-row">
+                <label for="activity-input">Activity</label>
+                <input type="text" id="activity-input" placeholder="What did you do?" required>
+              </div>
+              <button type="submit" class="btn btn-primary">Save to CSV</button>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>Activity Log</h3>
+              <button id="refresh-logs" class="btn btn-ghost btn-sm">Refresh</button>
+            </div>
+            <div class="table-wrap">
+              <table id="logs-table" class="data-table">
+                <thead>
+                  <tr>
+                    <th>Action</th>
+                    <th>Activity</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
